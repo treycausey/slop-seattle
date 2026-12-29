@@ -1,5 +1,15 @@
 # Slop Seattle
 
+## Retired 2026-12-29
+
+- What it was: a browser remix of mrdoob's Slop New York that rebuilds Seattle from open data. Walk, drive, cycle or fly past 95 landmarks, with no downloaded models or textures.
+- Why it stopped: finished, then went quiet. All the Seattle work was done in the last days of October 2026, the planned quality pass is complete, and later commits only touch tooling.
+- The playable site stays up on GitHub Pages. The code is archived and read-only.
+- Worth reusing: the SSP1 binary format and its bounded gzip decoder, which made the 87 north Seattle regions 41% smaller to download without losing coordinates (`QUALITY_PASS.md`).
+- Worth reusing: region streaming that keeps four regions in memory, builds in small batches across frames, and releases geometry and GPU bindings on eviction (`DETAILS.md`).
+- Keep in mind: merging geometry drops the Float16 attribute type but keeps its raw bits, which corrupted the window columns. Float32 attributes avoid it.
+- The four `pin-three/*` branches are upstream's pinned copies of other city forks, not Seattle work. They also exist in mrdoob/slop-newyork.
+
 A Seattle remix of [mrdoob’s Slop New York](https://github.com/mrdoob/slop-newyork), built with three.js, WebGPURenderer, and TSL. Walk, drive, cycle, or fly from downtown and SoDo through Fremont, Ballard, Wallingford, Phinney Ridge, Green Lake, Greenwood and Crown Hill.
 
 [Play Slop Seattle](https://treycausey.github.io/slop-seattle/)
